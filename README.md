@@ -19,13 +19,16 @@ site: chat2chat.org
 
 ## Быстрый старт
 
+**MVP-продукт — iOS** (`apps/mobile`, Capacitor + Swift BLE). Web UI — оболочка для телефона.
+
 ```bash
 pnpm install
 pnpm build
-pnpm dev:web      # UI в браузере :5173 (по умолчанию — production relay)
+pnpm ios          # iOS MVP: build web → sync → Xcode (Simulator/device)
+pnpm ios:run      # то же + запуск на Simulator
+pnpm dev:web      # UI в браузере :5173 (вторично; без настоящего BT на iOS Safari)
 pnpm dev:desktop  # нативное macOS-приложение
 pnpm build:desktop # собрать Chat2Chat.app
-pnpm ios          # iOS (Capacitor + Xcode)
 pnpm android      # Android (Capacitor + Android Studio)
 pnpm demo         # CLI-демо двух клиентов через relay
 ```

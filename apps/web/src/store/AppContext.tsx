@@ -191,7 +191,8 @@ interface AppContextValue {
   createAccount: () => Identity;
   recoverAccount: (mnemonic: string) => Identity;
   finishOnboarding: () => void;
-  addContact: (userId: string, alias: string) => boolean;
+  addContact: (userId: string, alias: string, keyExchangeMethod?: import('../lib/types').KeyExchangeMethod) => boolean;
+  setContactKeyExchange: (userId: string, method: import('../lib/types').KeyExchangeMethod) => void;
   renameContact: (userId: string, alias: string) => void;
   setContactAvatar: (userId: string, avatar: string) => void;
   deleteMessage: (messageId: string) => void;
@@ -214,6 +215,7 @@ interface AppContextValue {
   logout: () => void;
   toggleNotifications: () => void;
   setAppearance: (mode: 'dark' | 'light') => void;
+  setUndeliveredTtlHours: (hours: import('../lib/types').UndeliveredTtlHours) => void;
   checkForUpdates: () => Promise<UpdateCheckResult>;
   upgradeRequiredMessage: string | null;
   dismissUpgradeRequired: () => void;
@@ -348,7 +350,12 @@ function base64ToBytes(b64: string): Uint8Array {
   return Uint8Array.from(bin, (c) => c.charCodeAt(0));
 }
 
-function buildContact(userId: string, alias: string, isUnknown = false): Contact | null {
+function buildContact(
+  userId: string,
+  alias: string,
+  isUnknown = false,
+  keyExchangeMethod?: import('../lib/types').KeyExchangeMethod,
+): Contact | null {
   try {
     const keys = parseUserId(userId);
     return {
@@ -358,6 +365,7 @@ function buildContact(userId: string, alias: string, isUnknown = false): Contact
       verified: false,
       isUnknown,
       avatar: isUnknown ? '?' : initials(alias),
+      keyExchangeMethod: keyExchangeMethod ?? (isUnknown ? 'remote' : undefined),
     };
   } catch {
     return null;
@@ -420,7 +428,8 @@ function loadSettings(): AppSettings {
   const raw = (state.settings ?? {}) as Partial<AppSettings> & { encryptionMode?: string };
   const { encryptionMode: _legacyEncryption, ...s } = raw;
   const base = { ...DEFAULT_SETTINGS, ...s };
-  if (base.appearance === 'light') base.appearance = 'dark';
+  if (base.appearance !== 'dark' && base.appearance !== 'light') base.appearance = 'light';
+  if (!base.undeliveredTtlHours) base.undeliveredTtlHours = 24;
   if (state.onboardingDone && !base.deviceChosen) {
     return { ...base, deviceChosen: true };
   }
@@ -1889,14 +1898,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return id;
   }, []);
 
-  const addContact = useCallback((userId: string, alias: string): boolean => {
+  const addContact = useCallback((
+    userId: string,
+    alias: string,
+    keyExchangeMethod?: import('../lib/types').KeyExchangeMethod,
+  ): boolean => {
     if (!userId.startsWith('c2c_')) return false;
     const selfId = identityRef.current?.userId;
     if (selfId && userId === selfId) return false;
     if (isSavedMessagesId(userId)) return false;
     const trimmed = alias.trim();
     const isUnknown = !trimmed;
-    const contact = buildContact(userId, trimmed || UNKNOWN_CONTACT_ALIAS, isUnknown);
+    const contact = buildContact(
+      userId,
+      trimmed || UNKNOWN_CONTACT_ALIAS,
+      isUnknown,
+      keyExchangeMethod ?? 'remote',
+    );
     if (!contact) return false;
     let added = false;
     setContacts((prev) => {
@@ -1907,6 +1925,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return next;
     });
     return added;
+  }, []);
+
+  const setContactKeyExchange = useCallback((
+    userId: string,
+    method: import('../lib/types').KeyExchangeMethod,
+  ) => {
+    setContacts((prev) => {
+      const next = prev.map((c) =>
+        c.userId === userId
+          ? { ...c, keyExchangeMethod: method, verified: method === 'bluetooth' || method === 'qr' ? true : c.verified }
+          : c,
+      );
+      persist({ contacts: next });
+      return next;
+    });
   }, []);
 
   const renameContact = useCallback((userId: string, alias: string) => {
@@ -3268,9 +3301,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     updateSettings({ notificationsEnabled: next });
   }, [settings.notificationsEnabled]);
 
-  const setAppearance = useCallback((_mode: 'dark' | 'light') => {
-    updateSettings({ appearance: 'dark' });
-    applyAppearance('dark');
+  const setAppearance = useCallback((mode: 'dark' | 'light') => {
+    updateSettings({ appearance: mode });
+    applyAppearance(mode);
+  }, []);
+
+  const setUndeliveredTtlHours = useCallback((hours: import('../lib/types').UndeliveredTtlHours) => {
+    updateSettings({ undeliveredTtlHours: hours });
   }, []);
 
   const buildEncryptedBackup = useCallback(
@@ -3638,6 +3675,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       recoverAccount,
       finishOnboarding,
       addContact,
+      setContactKeyExchange,
       renameContact,
       setContactAvatar,
       deleteMessage,
@@ -3669,6 +3707,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       },
       toggleNotifications,
       setAppearance,
+      setUndeliveredTtlHours,
       checkForUpdates,
       upgradeRequiredMessage,
       dismissUpgradeRequired,
@@ -3733,6 +3772,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       recoverAccount,
       finishOnboarding,
       addContact,
+      setContactKeyExchange,
       renameContact,
       setContactAvatar,
       deleteMessage,
@@ -3760,6 +3800,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       updateGroupDeletePolicy,
       leaveGroup,
       deleteGroup,
+      setUndeliveredTtlHours,
       markNotificationsRead,
       sendGroupText,
       markGroupMessageViewed,
@@ -3770,6 +3811,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       signalMediaGroupSent,
       toggleNotifications,
       setAppearance,
+      setUndeliveredTtlHours,
       checkForUpdates,
       upgradeRequiredMessage,
       dismissUpgradeRequired,
