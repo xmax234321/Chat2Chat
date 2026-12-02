@@ -60,7 +60,9 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Chat2Chat uses Bluetooth to link your phone with the desktop app and sync messages.</string>
+	<string>Chat2Chat uses Bluetooth to exchange encryption keys with contacts nearby and to link your phone with the desktop app.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Chat2Chat uses Bluetooth to exchange encryption keys with contacts nearby.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Chat2Chat uses the local network to pair your phone with the desktop app.</string>
 	<key>NSAppTransportSecurity</key>

@@ -11,7 +11,7 @@ import { UpdatesSheet } from '../components/UpdatesSheet';
 import { useToast } from '../components/Toast';
 import { useApp } from '../store/AppContext';
 import { useDeviceLayout } from '../hooks/useDeviceLayout';
-import { homePathForDevice } from '../lib/types';
+import { homePathForDevice, UNDELIVERED_TTL_OPTIONS, type UndeliveredTtlHours } from '../lib/types';
 import { formatBuildLabel } from '../lib/build-label';
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
@@ -99,12 +99,13 @@ function SettingsPanel({
 export function SettingsScreen() {
   const navigate = useNavigate();
   const layout = useDeviceLayout();
-  const { identity, settings, logout, setPreferredDevice, appLockEnabled } = useApp();
+  const { identity, settings, logout, setPreferredDevice, appLockEnabled, setUndeliveredTtlHours } = useApp();
   const back = homePathForDevice(layout);
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [updatesOpen, setUpdatesOpen] = useState(false);
   const [permissionsOpen, setPermissionsOpen] = useState(false);
   const [profileQrOpen, setProfileQrOpen] = useState(false);
+  const ttl = (settings.undeliveredTtlHours ?? 24) as UndeliveredTtlHours;
 
   const profileQrSheet =
     profileQrOpen && identity
@@ -154,6 +155,25 @@ export function SettingsScreen() {
       <SettingsFigmaRow icon={<SfUpdateIcon size={20} />} label="Update" onClick={() => setUpdatesOpen(true)} />
       <SettingsFigmaRow icon={<SfBellBadgeIcon size={20} />} label="Notifications" to="/settings/notifications" />
       <SettingsFigmaRow icon={<SfPaintbrushIcon size={20} />} label="Customisation" to="/settings/customisation" />
+      <SettingsStaticRow
+        icon={<SfLockIcon size={20} />}
+        label="Relay TTL"
+        hint="How long undelivered encrypted messages may wait on the relay"
+        trailing={
+          <select
+            className="ttl-select"
+            aria-label="Undelivered message TTL"
+            value={ttl}
+            onChange={(e) => setUndeliveredTtlHours(Number(e.target.value) as UndeliveredTtlHours)}
+          >
+            {UNDELIVERED_TTL_OPTIONS.map((hours) => (
+              <option key={hours} value={hours}>
+                {hours}h
+              </option>
+            ))}
+          </select>
+        }
+      />
     </SettingsFigList>
   );
 

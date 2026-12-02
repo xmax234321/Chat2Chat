@@ -14,6 +14,7 @@
 		C2C0A0071FED79650016851F /* BiometricAuthPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C0A0061FED79650016851F /* BiometricAuthPlugin.swift */; };
 		C2C0A0151FED79650016851F /* SecureStoragePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C0A0141FED79650016851F /* SecureStoragePlugin.swift */; };
 		C2C0A0091FED79650016851F /* DesktopLinkPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C0A0081FED79650016851F /* DesktopLinkPlugin.swift */; };
+		C2C0A01D1FED79650016851F /* ContactKeyExchangePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C0A01C1FED79650016851F /* ContactKeyExchangePlugin.swift */; };
 		C2C0A00B1FED79650016851F /* BackupExportPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C0A00A1FED79650016851F /* BackupExportPlugin.swift */; };
 		C2C0A00D1FED79650016851F /* ZipWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C0A00C1FED79650016851F /* ZipWriter.swift */; };
 		C2C0A00F1FED79650016851F /* ZipExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C0A00E1FED79650016851F /* ZipExtractor.swift */; };
@@ -39,6 +40,7 @@
 		C2C0A0061FED79650016851F /* BiometricAuthPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricAuthPlugin.swift; sourceTree = "<group>"; };
 		C2C0A0141FED79650016851F /* SecureStoragePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureStoragePlugin.swift; sourceTree = "<group>"; };
 		C2C0A0081FED79650016851F /* DesktopLinkPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopLinkPlugin.swift; sourceTree = "<group>"; };
+		C2C0A01C1FED79650016851F /* ContactKeyExchangePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactKeyExchangePlugin.swift; sourceTree = "<group>"; };
 		C2C0A00A1FED79650016851F /* BackupExportPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupExportPlugin.swift; sourceTree = "<group>"; };
 		C2C0A00C1FED79650016851F /* ZipWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZipWriter.swift; sourceTree = "<group>"; };
 		C2C0A00E1FED79650016851F /* ZipExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZipExtractor.swift; sourceTree = "<group>"; };
@@ -107,6 +109,7 @@
 				C2C0A0061FED79650016851F /* BiometricAuthPlugin.swift */,
 				C2C0A0141FED79650016851F /* SecureStoragePlugin.swift */,
 				C2C0A0081FED79650016851F /* DesktopLinkPlugin.swift */,
+				C2C0A01C1FED79650016851F /* ContactKeyExchangePlugin.swift */,
 				C2C0A00A1FED79650016851F /* BackupExportPlugin.swift */,
 				C2C0A00C1FED79650016851F /* ZipWriter.swift */,
 				C2C0A00E1FED79650016851F /* ZipExtractor.swift */,
@@ -274,6 +277,7 @@
 				C2C0A0071FED79650016851F /* BiometricAuthPlugin.swift in Sources */,
 				C2C0A0151FED79650016851F /* SecureStoragePlugin.swift in Sources */,
 				C2C0A0091FED79650016851F /* DesktopLinkPlugin.swift in Sources */,
+				C2C0A01D1FED79650016851F /* ContactKeyExchangePlugin.swift in Sources */,
 				C2C0A00B1FED79650016851F /* BackupExportPlugin.swift in Sources */,
 				C2C0A00D1FED79650016851F /* ZipWriter.swift in Sources */,
 				C2C0A00F1FED79650016851F /* ZipExtractor.swift in Sources */,

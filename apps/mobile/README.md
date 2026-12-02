@@ -1,14 +1,14 @@
-# Chat2Chat iOS (Capacitor)
+# Chat2Chat iOS (Capacitor) — primary MVP client
 
-Native iOS shell around the phone UI from `apps/web`.
+Native iOS shell around the phone UI from `apps/web`, with Swift plugins for **Bluetooth key exchange**, photo gallery, camera, and secure storage.
 
 ## Requirements
 
 - macOS with **Xcode 15+**
-- Apple Developer account (for device / TestFlight)
+- Apple Developer account (for physical device / TestFlight)
 - Node 20+, pnpm
 
-## Run on simulator
+## Run on Simulator
 
 ```bash
 # from repo root
@@ -16,32 +16,48 @@ pnpm install
 pnpm ios
 ```
 
-This builds the web app, syncs to `ios/`, and opens Xcode. Press **Run** (▶) in Xcode.
+Builds the web UI, syncs into `apps/mobile/ios`, opens Xcode. Press **Run** (▶).
 
-Or one command:
+One-shot:
 
 ```bash
 pnpm ios:run
 ```
+
+### Simulator notes
+
+- Messaging against the public relay works when the Simulator has network.
+- **Bluetooth key exchange is unreliable in Simulator** — use **QR key fallback**, or two physical iPhones for real CoreBluetooth.
+- Camera / QR may be limited depending on Simulator version.
+
+## Run on device
+
+1. `pnpm ios` → select your iPhone in Xcode → Run.
+2. Grant **Bluetooth**, **Camera**, and **Photos** when prompted.
+3. Create account with **display name only** → your `c2c_` ID is generated.
+4. Add contacts via QR / ID, then exchange keys over **Bluetooth** (default) or **QR**.
 
 ## Scripts
 
 | Command | Description |
 |---------|-------------|
 | `pnpm ios` | Build web → sync → open Xcode |
-| `pnpm ios:run` | Build web → sync → run on simulator |
-| `pnpm --filter @chat2chat/mobile sync` | Re-sync after web changes |
+| `pnpm ios:run` | Build web → sync → run on Simulator |
+| `pnpm --filter @chat2chat/mobile sync` | Re-sync after UI changes |
 
-## Account creation
+## Relay
 
-**Only on phone/iOS.** Desktop (Electron / computer layout) shows recover + link only.
+Default: `https://api.chat2chat.org` / `wss://api.chat2chat.org/ws` (set in `build:web`).
 
-## Relay server
+Local override: `VITE_CHAT2CHAT_DEV_RELAY_HTTP` / `VITE_CHAT2CHAT_DEV_RELAY_WS` in `apps/web/.env.development` before sync.
 
-Default production relay: `https://api.chat2chat.org` (set in `build:web` script).
+## Native plugins (Swift)
 
-For local dev relay, set `VITE_CHAT2CHAT_DEV_RELAY_HTTP` / `VITE_CHAT2CHAT_DEV_RELAY_WS` in `apps/web/.env.development`.
+- `ContactKeyExchangePlugin` — CoreBluetooth host/join ECDH offer exchange
+- `PhotoGalleryPlugin` — Telegram-like gallery, camera, files
+- `DesktopLinkPlugin` — phone↔desktop BLE link
+- `SecureStoragePlugin`, biometrics, screenshot protection, etc.
 
 ## Deep links
 
-URL scheme: `chat2chat://` (configured in Xcode after `cap sync`).
+URL scheme: `chat2chat://`

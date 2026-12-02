@@ -8,12 +8,23 @@ export type { EphemeralMedia } from './ephemeral-media';
 export type { MessageReplyRef } from './message-reply';
 export { isGroupId, generateGroupId, viewThreshold, DEFAULT_GROUP_DELETE_POLICY, normalizeGroup, acceptedMemberCount } from './group-types';
 
+/** How the contact encryption key was (or was not) exchanged. */
+export type KeyExchangeMethod = 'bluetooth' | 'qr' | 'remote';
+
+export type UndeliveredTtlHours = 24 | 48 | 96;
+
 export interface Contact {
   userId: string;
   fingerprint: string;
   alias: string;
   verified: boolean;
   avatar: string;
+  /**
+   * How keys were exchanged for this contact.
+   * `remote` means ID was added over the network without in-person BT/QR —
+   * chat UI must show a persistent insecure-exchange warning.
+   */
+  keyExchangeMethod?: KeyExchangeMethod;
   /** Auto-added from an incoming message — user has not named them yet. */
   isUnknown?: boolean;
   /** Last reported app version from this contact's messages. */
@@ -137,6 +148,8 @@ export interface AppSettings {
   deviceChosen: boolean;
   backupNotificationsEnabled?: boolean;
   lastSeenVersion?: string;
+  /** How long the relay may keep undelivered sealed envelopes (hours). */
+  undeliveredTtlHours?: UndeliveredTtlHours;
 }
 
 export interface UserProfile {
@@ -156,13 +169,16 @@ export const DEFAULT_USER_PROFILE: UserProfile = {
 
 export const DEFAULT_SETTINGS: AppSettings = {
   notificationsEnabled: true,
-  appearance: 'dark',
+  appearance: 'light',
   lastBackupAt: null,
   desktopLinked: false,
   phoneOnline: false,
   preferredDevice: null,
   deviceChosen: false,
+  undeliveredTtlHours: 24,
 };
+
+export const UNDELIVERED_TTL_OPTIONS: UndeliveredTtlHours[] = [24, 48, 96];
 
 export interface AppState {
   identity?: { mnemonic?: string };

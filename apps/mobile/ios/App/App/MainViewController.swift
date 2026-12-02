@@ -7,6 +7,7 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(BiometricAuthPlugin())
         bridge?.registerPluginInstance(SecureStoragePlugin())
         bridge?.registerPluginInstance(DesktopLinkPlugin())
+        bridge?.registerPluginInstance(ContactKeyExchangePlugin())
         bridge?.registerPluginInstance(BackupExportPlugin())
         bridge?.registerPluginInstance(AppIconPlugin())
         bridge?.registerPluginInstance(DocumentPreviewPlugin())

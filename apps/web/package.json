@@ -23,6 +23,7 @@
     "@chat2chat/chainlock-padding": "workspace:*",
     "@chat2chat/crypto": "workspace:*",
     "@chat2chat/protocol": "workspace:*",
+    "@noble/curves": "^1.8.1",
     "@noble/hashes": "^1.7.1",
     "@scure/bip39": "^1.5.1",
     "fflate": "^0.8.3",

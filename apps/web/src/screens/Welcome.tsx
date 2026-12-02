@@ -40,7 +40,7 @@ export function WelcomeScreen() {
 
   const startCreate = () => {
     createAccount();
-    navigate('/onboarding/identity');
+    navigate('/onboarding/name');
   };
 
   if (layout === 'computer') {
@@ -87,15 +87,15 @@ export function WelcomeScreen() {
       <div className="screen-body welcome-screen">
         <div className="welcome-screen-top">
           <AppIconBadge tile={52} mark={30} className="auth-welcome-icon" />
-          <Chat2ChatWordmark className="auth-welcome-title" size="md" />
-          <p className="auth-subtitle" style={{ marginTop: 12, maxWidth: 280 }}>
-            Private by design. Your conversations live only on your devices — never on our servers.
+          <Chat2ChatWordmark className="auth-welcome-title" size="lg" />
+          <p className="auth-subtitle welcome-tagline" style={{ marginTop: 14, maxWidth: 280 }}>
+            Приватный мессенджер. Переписка только на ваших устройствах — сервер её не хранит.
           </p>
         </div>
         <div className="welcome-screen-bottom">
           {allowCreate && (
             <button type="button" className="btn-primary" onClick={startCreate}>
-              Create account
+              Создать аккаунт
             </button>
           )}
           <button
@@ -104,11 +104,11 @@ export function WelcomeScreen() {
             style={{ marginTop: allowCreate ? 16 : 0 }}
             onClick={() => navigate('/recover')}
           >
-            Recover
+            Восстановить
           </button>
           <div className="lock-footer">
             <LockIcon size={11} color="#5F5F5D" />
-            End-to-end encrypted · no phone number
+            E2E · без телефона и почты
           </div>
         </div>
       </div>

@@ -2,11 +2,11 @@
 
 ## Technology Stack
 
-### Mobile (primary client)
+### Mobile / iOS (primary client for MVP)
 
 | Layer | Choice | Rationale |
 |-------|--------|-----------|
-| Framework | **React Native + Capacitor** | Shared web UI in native shells, QR, deep links (`chat2chat://`) |
+| Framework | **Capacitor iOS** + React phone UI | Existing stack: Swift plugins (BLE key exchange, gallery, Keychain), QR, deep links (`chat2chat://`) |
 | Language | **TypeScript** | Shared types with desktop and packages |
 | E2E crypto | **libsignal-client** (via `@signalapp/libsignal-client` native bindings) | Audited Double Ratchet + X3DH |
 | Identity / seed | **`@chat2chat/crypto`** (shared) | BIP39 + Ed25519/X25519 via `@scure/bip39`, `@noble/curves` |
@@ -114,7 +114,10 @@ Sender                    Relay                      Recipient
 - [x] Protocol envelopes with padding + sealed-sender fields
 - [x] Photo/video via separate HTTP blob channel
 - [ ] Full libsignal Double Ratchet sessions (wrapper stubbed, integration next)
-- [ ] Bluetooth pairing
+- [x] Bluetooth contact key exchange (CoreBluetooth `ContactKeyExchangePlugin`)
+- [x] QR key-exchange fallback + remote-add insecure warning
+- [x] Undelivered relay TTL setting (24 / 48 / 96 h)
+- [ ] Desktop Bluetooth pairing polish
 
 ## Running clients
 

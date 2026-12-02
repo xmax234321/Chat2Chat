@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   webDir: '../web/dist',
   ios: {
     contentInset: 'automatic',
-    backgroundColor: '#0B0B0C',
+    backgroundColor: '#E8F2F4',
     scheme: 'Chat2Chat',
     scrollEnabled: false,
   },
@@ -20,12 +20,12 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchAutoHide: true,
       launchFadeOutDuration: 200,
-      backgroundColor: '#0B0B0C',
+      backgroundColor: '#E8F2F4',
       showSpinner: false,
     },
     StatusBar: {
-      style: 'DARK',
-      backgroundColor: '#0B0B0C',
+      style: 'LIGHT',
+      backgroundColor: '#E8F2F4',
       overlaysWebView: false,
     },
     Keyboard: {

@@ -11,9 +11,11 @@ import { useDeviceLayout } from './hooks/useDeviceLayout';
 import { homePathForDevice, loadState } from './lib/types';
 import { WelcomeRoute } from './screens/Welcome';
 import { ChooseDeviceScreen } from './screens/ChooseDevice';
+import { CreateNameScreen } from './screens/CreateName';
 import { IdentityScreen } from './screens/Identity';
 import { SeedPhraseScreen } from './screens/SeedPhrase';
 import { ConfirmSeedScreen } from './screens/ConfirmSeed';
+import { KeyExchangeScreen } from './screens/KeyExchange';
 import { RecoverScreen } from './screens/Recover';
 import { ChatListScreen } from './screens/ChatList';
 import { CallListScreen } from './screens/CallList';
@@ -135,6 +137,14 @@ export function App() {
             <Route path="/recover/file" element={<RecoverScreen />} />
             <Route path="/recover/backup" element={<RecoverScreen />} />
             <Route path="/privacy-story" element={<PrivacyStoryReplayScreen />} />
+            <Route
+              path="/onboarding/name"
+              element={
+                <PhoneOnlyOnboarding>
+                  <CreateNameScreen />
+                </PhoneOnlyOnboarding>
+              }
+            />
             <Route
               path="/onboarding/identity"
               element={
@@ -258,6 +268,14 @@ export function App() {
               element={
                 <RequireAuth>
                   <VerifyContactScreen />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/key-exchange/:contactId"
+              element={
+                <RequireAuth>
+                  <KeyExchangeScreen />
                 </RequireAuth>
               }
             />

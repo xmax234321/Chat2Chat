@@ -6,7 +6,7 @@ import { QrScanner } from '../components/QrScanner';
 import { useToast } from '../components/Toast';
 import { useApp } from '../store/AppContext';
 import { useDeviceLayout } from '../hooks/useDeviceLayout';
-import { chatPath, homePathForDevice } from '../lib/types';
+import { homePathForDevice } from '../lib/types';
 import { parseContactIdFromQr } from '../lib/contact-qr';
 import { hapticSuccess } from '../lib/haptics';
 import { isMediaCaptureBlocked, requestMediaCaptureAccess } from '../lib/media-capture-permissions';
@@ -65,12 +65,15 @@ export function AddContactScreen() {
       show("You can't add yourself as a contact");
       return;
     }
-    if (!addContact(id, alias.trim() || 'New contact')) {
+    // QR scan of profile ID is still remote until BT/QR key exchange completes.
+    const method = idSource === 'manual' ? 'remote' : 'remote';
+    const added = addContact(id, alias.trim() || 'New contact', method);
+    if (!added) {
       show('Contact already added');
-      navigate(chatPath(layout === 'computer', id));
+      navigate(`/key-exchange/${encodeURIComponent(id)}?remote=1`);
       return;
     }
-    navigate(`/verify/${encodeURIComponent(id)}`);
+    navigate(`/key-exchange/${encodeURIComponent(id)}?remote=1`);
   };
 
   const onScan = useCallback(

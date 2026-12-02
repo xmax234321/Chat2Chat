@@ -7,6 +7,7 @@ import { InCallBanner } from '../components/calls/InCallBanner';
 import { ChatMessageList, ChatSelectionBar, type ChatMessageListHandle } from '../components/ChatMessageList';
 import { ContactHeaderTitle } from '../components/ContactHeaderTitle';
 import { ContactVersionBanner } from '../components/ContactVersionBanner';
+import { RemoteKeyWarningBanner } from '../components/RemoteKeyWarningBanner';
 import { useToast } from '../components/Toast';
 import { useApp } from '../store/AppContext';
 import { useCalls } from '../store/CallContext';
@@ -204,6 +205,7 @@ export function ConversationScreen({
         )}
       </div>
 
+      {contact && isActive && !isGroup && <RemoteKeyWarningBanner contact={contact} />}
       {contact && isActive && <ContactVersionBanner contact={contact} />}
 
       <div className="chat-messages-wrap">
