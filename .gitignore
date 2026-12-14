@@ -14,12 +14,12 @@ apps/desktop/release
 apps/desktop/dist
 *.tsbuildinfo
 
-# Server / private deploy (kept locally, not in public repo)
-apps/server/
+# Local server data / secrets (MVP server source is tracked)
+apps/server/data/
+apps/server/.env
 deploy/regru/
 deploy/landing/
 deploy/scripts/
-docker-compose.yml
 docs/DEPLOY_REGRU.md
 apps/web/Dockerfile
 apps/web/nginx.conf

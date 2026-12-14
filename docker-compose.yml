@@ -1,0 +1,19 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    ports:
+      - "8787:8787"
+    environment:
+      PORT: "8787"
+      HOST: "0.0.0.0"
+      DATABASE_PATH: /data/chat2chat.sqlite
+      # Provide a stable key in real deployments:
+      # SERVER_WRAP_KEY_B64: "..."
+      APP_PUBLIC_URL: http://localhost:5173
+    volumes:
+      - chat2chat-data:/data
+
+volumes:
+  chat2chat-data:
