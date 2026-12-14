@@ -7,6 +7,12 @@
   "scripts": {
     "build": "pnpm -r build",
     "test": "pnpm -r test",
+    "mvp:dev": "pnpm --filter @chat2chat/messenger-crypto build && pnpm --filter @chat2chat/server dev",
+    "mvp:start": "pnpm --filter @chat2chat/messenger-crypto build && pnpm --filter @chat2chat/server start",
+    "mvp:test": "pnpm --filter @chat2chat/messenger-crypto test && pnpm --filter @chat2chat/server test",
+    "mvp:e2e": "pnpm --filter @chat2chat/messenger-crypto build && pnpm --filter @chat2chat/server e2e",
+    "mvp:typecheck": "pnpm --filter @chat2chat/messenger-crypto typecheck && pnpm --filter @chat2chat/server typecheck",
+    "mvp:lint": "pnpm mvp:typecheck",
     "dev:web": "pnpm --filter @chat2chat/web dev",
     "dev:desktop": "pnpm --filter @chat2chat/desktop dev",
     "build:desktop": "pnpm --filter @chat2chat/desktop build",
